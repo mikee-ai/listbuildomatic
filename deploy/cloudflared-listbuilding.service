@@ -1,0 +1,16 @@
+[Unit]
+Description=Cloudflare Tunnel — listbuilding.mikee.ai
+After=network.target listbuildomatic.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mikeeshattuk
+ExecStart=/home/mikeeshattuk/bin/cloudflared tunnel --config /home/mikeeshattuk/.cloudflared/config-listbuilding.yml run listbuilding-mikee-ai
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

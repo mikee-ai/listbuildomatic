@@ -1,0 +1,41 @@
+# Brand / niche config. Edit me for your business.
+# This default is a generic placeholder — replace before running anything real.
+
+name: MediaPilot
+tagline: AI-driven list building for media buyers
+primary_url: https://yourdomain.example
+blog_url: https://yourdomain.example/blog
+
+voice: |
+  Direct, energetic, contrarian, story-driven. Concrete numbers and lived
+  anecdotes over hype. Light, occasionally self-deprecating. Calls the
+  reader "friend" or by first name. Avoids buzzwords; uses plain trade
+  vocabulary (CPC, CTR, CPA, LTV, GDN, lookalike).
+
+audience: |
+  Freelance media buyers, agency owners, and DTC marketers who run paid
+  ads and want to grow their own email list. Range from zero subscribers
+  (the early grind) to seven-figure pros. Trade vocabulary is fine.
+
+book_list_topic: advertising
+book_list_seed_url: https://yourdomain.example/blog/top-50-advertising-books
+competitor_swipe:
+  - yourdomain.example
+  - example.com
+
+offers:
+  - id: academy
+    name: Pilot Academy
+    url: https://yourdomain.example/academy
+    blurb: For freelance ad-buyers who want more profitable ads.
+    interest_tag: "INTEREST - More Profitable Ads"
+  - id: agency
+    name: Pilot Agency
+    url: https://yourdomain.example/agency
+    blurb: For agency owners who want more clients.
+    interest_tag: "INTEREST - Client Getting"
+
+common_enemies:
+  - Algorithm-driven ad platforms that punish small accounts
+  - The SEO grind (waiting years for traffic)
+  - Real-time, hand-cranked broadcast funnels that abandon subscribers

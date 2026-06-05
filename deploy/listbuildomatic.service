@@ -1,0 +1,28 @@
+[Unit]
+Description=ListBuildOMatic — FastAPI + static site server
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mikeeshattuk
+WorkingDirectory=/home/mikeeshattuk/listbuildomatic
+EnvironmentFile=/home/mikeeshattuk/listbuildomatic/.env
+ExecStart=/home/mikeeshattuk/listbuildomatic/.venv/bin/uvicorn lbo.web.main:app --host 127.0.0.1 --port 8000 --workers 1
+# Single worker is REQUIRED — APScheduler runs in-process and would double-send if duplicated.
+# Set LBO_DISABLE_SCHEDULER=1 if you ever run multiple workers behind a separate scheduler process.
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/home/mikeeshattuk/listbuildomatic/data
+ReadWritePaths=/home/mikeeshattuk/.cache/lbo
+
+[Install]
+WantedBy=multi-user.target

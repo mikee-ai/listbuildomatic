@@ -1,0 +1,17 @@
+# Cloudflare Tunnel config for listbuilding.mikee.ai
+#
+# After `bash deploy/setup-tunnel.sh` this file is rendered with the tunnel ID
+# substituted in. The tunnel routes EVERYTHING (static site + /api/*) to
+# FastAPI on localhost:8000 — FastAPI serves the Astro `dist/` via StaticFiles
+# and serves the API at /api/*.
+
+tunnel: REPLACE_WITH_TUNNEL_ID
+credentials-file: /home/mikeeshattuk/.cloudflared/REPLACE_WITH_TUNNEL_ID.json
+
+ingress:
+  - hostname: listbuilding.mikee.ai
+    service: http://localhost:8000
+    originRequest:
+      noTLSVerify: false
+      connectTimeout: 30s
+  - service: http_status:404
